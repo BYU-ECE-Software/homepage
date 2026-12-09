@@ -24,9 +24,9 @@ const navEntries: SearchEntry[] = navConfig.flatMap((item) =>
 // Two shapes share pageIndex.generated.json (see scripts/build-search-index.mjs):
 // static pages (`href`/`title`/`body`, extracted from app/**/page.tsx) and
 // dynamic-route entries — faculty, majors, minors — pre-extracted at build
-// time from their data modules (`label`/`href`/`description`/`body`) so this
-// module never has to import those modules itself. FacultyProfiles.ts alone
-// is ~1900 lines of full biography/publication text; importing it here would
+// time from their data files (`label`/`href`/`description`/`body`) so this
+// module never has to import those modules itself. Faculty Markdown files
+// contain full biography/publication text; importing them here would
 // ship all of that prose into the client search bundle just to support
 // substring search.
 type GeneratedEntry =

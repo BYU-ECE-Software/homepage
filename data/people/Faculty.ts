@@ -3,7 +3,7 @@ import type { FacStaffMember } from '@/components/general/FacStaff/FacStaffCard'
 /**
  * Drop your faculty and staff data here.
  * Images go in /public/faculty/, e.g. image: "/faculty/beard.jpg"
- * `link` points at the internal profile page in data/people/FacultyProfiles.ts.
+ * `link` points at the internal profile page generated from data/people/faculty/*.md.
  */
 export const facultyMembers: FacStaffMember[] = [
   {

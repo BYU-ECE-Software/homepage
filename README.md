@@ -87,3 +87,27 @@ Most of the website data in contained within the `app` folder. This directory's 
 - NextJS - The framework the website is written in
 - TailwindCSS - The styling method we're using
 - Components - Reproducible building blocks that go on the web page
+
+### Editing faculty profiles and news
+
+Faculty profiles live in `data/people/faculty/`, with one `.md` file per person. News stories live in `data/news/stories/`, also with one `.md` file per story. Each file starts with YAML frontmatter for structured fields used by the page templates, followed by the Markdown body.
+
+For example, a faculty profile can look like this:
+
+```md
+---
+slug: professor-name
+name: Professor Name
+title: Associate Professor
+email: professor@byu.edu
+education:
+  - B.S. Electrical Engineering, BYU
+publications: []
+---
+
+Biography text goes here. Separate paragraphs with a blank line.
+```
+
+News frontmatter uses `slug`, `title`, `description`, and `date` (`YYYY-MM-DD`). Optional fields include `category`, `author`, `image`, `imageAlt`, `videoUrl`, and `sourceUrl`. The Markdown body is the article content. Faculty frontmatter uses `slug` and `name` as required fields; optional fields include `title`, `email`, `phone`, `office`, `education`, `publications`, `personalWebsite`, and `cv`.
+
+Keep the filename equal to the slug, and keep an existing slug unchanged to preserve its public URL. New files are picked up by the static build and the search-index generator. The content loader checks required fields, field types, dates, and duplicate slugs during the build.

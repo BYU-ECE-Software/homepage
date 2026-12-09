@@ -5,13 +5,12 @@
 // against actual page copy, not just nav labels.
 //
 // Also pre-extracts lightweight search entries for faculty/major/minor
-// profiles (data/people/FacultyProfiles.ts, data/undergraduate/majors/*,
+// profiles (data/people/faculty/*.md, data/undergraduate/majors/*,
 // data/undergraduate/minors/*) via the same regex-based text extraction
 // used for pages below. This runs at build time specifically so
 // data/search/index.ts never has to import those data modules itself —
-// FacultyProfiles.ts alone is ~1900 lines of full biography/publication
-// text, and importing it into the client search bundle would ship all of
-// that prose to every visitor just to support substring search.
+// Full biography/publication text is read here only to generate bounded
+// search records, so it is not shipped to the client just for search.
 //
 // Run via `npm run build` (see package.json) or `node scripts/build-search-index.mjs`.
 
@@ -200,31 +199,77 @@ function truncate(text, max) {
   return text.length > max ? text.slice(0, max).trim() + '…' : text;
 }
 
+function parseFrontmatter(source, filePath) {
+  const normalized = source.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+  if (!normalized.startsWith('---\n')) throw new Error(`Missing frontmatter in ${filePath}`);
+  const end = normalized.indexOf('\n---\n', 4);
+  if (end < 0) throw new Error(`Unclosed frontmatter in ${filePath}`);
+
+  const data = {};
+  let currentArray;
+  for (const line of normalized.slice(4, end).split('\n')) {
+    if (!line.trim() || line.trimStart().startsWith('#')) continue;
+    const item = /^\s+-\s+(.*)$/.exec(line);
+    if (item) {
+      if (!currentArray) throw new Error(`Unexpected list item in ${filePath}`);
+      data[currentArray].push(parseYamlValue(item[1], filePath));
+      continue;
+    }
+
+    const property = /^([A-Za-z][\w-]*):(?:\s+(.*))?$/.exec(line);
+    if (!property) throw new Error(`Invalid frontmatter in ${filePath}`);
+    const [, key, rawValue = ''] = property;
+    if (Object.hasOwn(data, key)) throw new Error(`Duplicate ${key} field in ${filePath}`);
+    if (!rawValue.trim()) {
+      data[key] = [];
+      currentArray = key;
+    } else {
+      data[key] = parseYamlValue(rawValue, filePath);
+      currentArray = undefined;
+    }
+  }
+
+  return { data, content: normalized.slice(end + '\n---\n'.length).trim() };
+}
+
+function parseYamlValue(value, filePath) {
+  const trimmed = value.trim();
+  if (trimmed.startsWith("'") && trimmed.endsWith("'")) {
+    return trimmed.slice(1, -1).replace(/''/g, "'");
+  }
+  try {
+    return JSON.parse(trimmed);
+  } catch {
+    if (/^[\[{]/.test(trimmed)) throw new Error(`Invalid YAML value in ${filePath}`);
+    return trimmed;
+  }
+}
+
 // Lightweight search entries for faculty profiles: label/href from the
 // slug + name, description from the title, and a truncated bag-of-words
 // body from biography + education + publications so queries can still
 // match on research area, degree, or citation keywords.
 function buildFacultyEntries() {
-  const file = path.join(rootDir, 'data', 'people', 'FacultyProfiles.ts');
-  const source = readFileSync(file, 'utf8');
+  const dir = path.join(rootDir, 'data', 'people', 'faculty');
   const entries = [];
 
-  for (const obj of splitTopLevelObjects(source)) {
-    const slug = field(obj, 'slug');
-    const name = field(obj, 'name');
+  for (const file of readdirSync(dir).filter((entry) => entry.endsWith('.md')).sort()) {
+    const source = readFileSync(path.join(dir, file), 'utf8');
+    const { data, content } = parseFrontmatter(source, file);
+    const { slug, name, title, education = [], publications = [] } = data;
     if (!slug || !name) continue;
 
     const bodyParts = [
-      field(obj, 'biography') ?? '',
-      ...arrayField(obj, 'education'),
-      ...arrayField(obj, 'publications'),
+      content,
+      ...education,
+      ...publications,
     ];
     const body = truncate(bodyParts.join(' ').replace(/\s+/g, ' ').trim(), MAX_BODY_LENGTH);
 
     entries.push({
       label: name,
       href: `/people/faculty/${slug}`,
-      description: field(obj, 'title') ?? 'Faculty',
+      description: title ?? 'Faculty',
       body,
     });
   }
