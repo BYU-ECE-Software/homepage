@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import RichText from './RichText';
+import EditOnGitHub from './EditOnGitHub';
 
 interface ArticleLayoutProps {
   title: string;
@@ -13,6 +14,7 @@ interface ArticleLayoutProps {
   imageAlt?: string;
   videoUrl?: string;
   sourceUrl?: string;
+  editFilePath?: string;
   children?: ReactNode;
 }
 
@@ -27,12 +29,18 @@ export default function ArticleLayout({
   imageAlt,
   videoUrl,
   sourceUrl,
+  editFilePath,
   children,
 }: ArticleLayoutProps) {
   return (
     <article>
       <header className="border-b border-slate-200 bg-slate-50 px-6 py-14">
         <div className="mx-auto max-w-3xl">
+          {editFilePath && (
+            <div className="mb-2 flex justify-end text-byu-royal">
+              <EditOnGitHub filePath={editFilePath} />
+            </div>
+          )}
           <p className="text-byu-royal text-sm font-semibold tracking-widest uppercase">
             {eyebrow}
           </p>

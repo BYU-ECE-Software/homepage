@@ -1,6 +1,9 @@
 ---
 slug: 'randy-beard'
 name: 'Randy Beard'
+
+# Bio Information
+
 title: 'Professor and Department Chair'
 email: 'beard@byu.edu'
 phone: '422-8392'
@@ -9,11 +12,17 @@ officeHours: 'TTh, 4:00-5:00 p.m.'
 personalWebsite: 'https://ece.byu.edu/randy-beard'
 github: 'https://github.com/randybeard'
 cv: 'https://byu-my.sharepoint.com/:b:/g/personal/rwb5_byu_edu/IQBj4Z6YqhBESozoEHbAfZFrAeEmRU2biAZPes2cFRB8H9E?e=aOOFez'
+
+# Education
+
 education:
   - Ph.D., Electrical Engineering, Rensselaer Polytechnic Institute, 1995
   - M.S., Mathematics, Rensselaer Polytechnic Institute, 1994
   - M.S., Electrical Engineering, Rensselaer Polytechnic Institute, 1993
   - B.S., Electrical Engineering, University of Utah, magna cum laude, 1991
+
+# Research, Title will render bolded, followed by description
+
 researchAreas:
   - title: 'Autonomous Aircraft'
     description: 'Guidance, path planning, trajectory generation, flight control, and embedded autonomy for fixed-wing, multirotor, and eVTOL aircraft. This work has included development of lightweight autopilots and experimental aircraft testbeds with thousands of hours of flight testing.'
@@ -23,27 +32,35 @@ researchAreas:
     description: 'Coordination and control of teams of autonomous vehicles, including consensus, cooperative timing, formation control, distributed estimation, surveillance, and target tracking.'
   - title: 'Nonlinear Control'
     description: 'Constructive nonlinear and optimal control, including Galerkin approximations to Hamilton–Jacobi equations, geometric control, constrained path following, and control allocation.'
+
+# Labs list, fill in corresponding information, let me know if you need an image uploaded
+
 labsAndOrganizations:
   - title: 'MAGICC LAB'
     url: 'https://magicc.byu.edu/'
     description: 'autonomous systems, guidance, navigation, and control'
-    image: '/faculty/lab-image.jpg'
-    imageAlt: 'Description of the lab image'
+    image: '/labs/magicc.png'
+    imageAlt: 'MAGICC Lab Logo'
   - title: 'Center for Autonomous Air Mobility and Sensing'
     url: 'https://www.caams.center/'
     description: 'a national research consortium focused on autonomous air mobility and sensing'
-    image: '/faculty/lab-image.jpg'
-    imageAlt: 'Description of the lab image'
+    image: '/labs/caams.webp'
+    imageAlt: 'CAAMS Logo'
   - title: 'BYU Robotics'
     url: 'https://robotics.byu.edu/'
     description: 'robotics research and undergraduate research opportunities at BYU'
-    image: '/faculty/lab-image.jpg'
-    imageAlt: 'Description of the lab image'
+    image: '/labs/byu-robotics.png'
+    imageAlt: 'BYU Robotics Logo'
+
+# Free text! Good spot to talk about cool projects past or present
+
 selectedContributions:
   - 'Practical guidance and control methods for small unmanned aircraft, supported by extensive hardware-in-the-loop and flight-test validation.'
   - Foundational work in consensus and cooperative control for networked multi-agent systems.
   - Navigation and tracking methods for aerial robots operating with limited, degraded, or indirect measurements.
   - Open instructional resources that connect control theory with complete engineering design studies.
+
+# Link to scholar and books list
 
 googleScholar: 'https://scholar.google.com/citations?user=cLSfhaoAAAAJ&hl=en&oi=sra'
 books:
@@ -71,6 +88,9 @@ books:
     links:
       - label: 'Publisher'
         url: 'https://link.springer.com/book/10.1007/978-90-481-8764-5'
+
+# Article list, selected or all, I would recommend letting AI do most of the formatting for you here
+
 articles:
   - title: 'Spline-Based, Factor-Graph Optimization with High-Grade Inertial Sensors'
     url: 'https://doi.org/10.33012/navi.742'
@@ -117,7 +137,13 @@ articles:
     type: 'Journal'
     venue: '*Proceedings of the IEEE*'
     year: 2006
+
+# Free text, teaching interests/philosophies
+
 teachingIntro: "Professor Beard teaches undergraduate and graduate courses in feedback control, autonomous aircraft, linear and nonlinear systems, robotics, and signals and systems. His teaching emphasizes the connection between mathematical analysis, engineering design, simulation, and experimental validation."
+
+# Course List
+
 selectedCourses:
   - "ECEn 240/301: Introduction to Circuits and Electronics"
   - "ECEn 380: Signals and Systems"
@@ -126,14 +152,19 @@ selectedCourses:
   - "ECEn 671: Mathematics of Signals and Systems"
   - "ECEn 773: Linear Systems Theory"
   - "ECEn 774: Nonlinear Systems Theory"
+
+# Service activities, links supported
+
 service:
-  - title: 'Service role or activity'
-    url: 'https://example.com/service'
   - title: Chair, BYU Department of Electrical and Computer Engineering, 2024–present
-  - title: General Chair, [American Control Conference, 2026](https://acc2026.a2c2.org)
+  - title: General Chair, American Control Conference, 2026
+    url: 'https://acc2026.a2c2.org'
   - title: Chair, IEEE Technical Committee on Aerospace Controls, 2011–2016
   - title: General Co-Chair, International Conference on Unmanned Aircraft Systems, 2012
   - title: Former associate editor for *IEEE Transactions on Automatic Control*, *IEEE Control Systems Magazine*, and the *Journal of Intelligent & Robotic Systems*
+
+# Honors, no links please!
+
 honors:
   - Steven V. White University Professorship, 2019–present
   - AIAA Intelligent Systems Award, 2024

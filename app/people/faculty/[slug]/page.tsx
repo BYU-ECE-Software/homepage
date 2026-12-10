@@ -5,6 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import { notFound } from 'next/navigation';
 import PageBanner from '@/components/layout/PageBanner';
 import RichText from '@/components/general/RichText';
+import EditOnGitHub from '@/components/general/EditOnGitHub';
 import FacultyProfileTabs, { FacultyProfileTabPanel } from '@/components/people/FacultyProfileTabs';
 import remarkGfm from 'remark-gfm';
 import { facultyMembers } from '@/data/people/Faculty';
@@ -124,7 +125,11 @@ export default async function FacultyProfilePage({ params }: Props) {
 
   return (
     <>
-      <PageBanner title={profile.name} tagline={profile.title} />
+      <PageBanner
+        title={profile.name}
+        tagline={profile.title}
+        action={<EditOnGitHub filePath={`data/people/faculty/${profile.slug}.md`} />}
+      />
 
       <div className="mx-auto max-w-4xl px-6 py-12">
         <div className="flex flex-col gap-8 sm:flex-row">
@@ -198,7 +203,9 @@ export default async function FacultyProfilePage({ params }: Props) {
                 <h2 className="text-byu-dark-gray mb-2 text-lg font-bold">Education</h2>
                 <ul className="list-disc space-y-1 pl-5 text-sm text-gray-700">
                   {profile.education.map((degree, i) => (
-                    <li key={i}>{degree}</li>
+                    <li key={i}>
+                      <InlineMarkdown content={degree} />
+                    </li>
                   ))}
                 </ul>
               </section>
@@ -224,8 +231,10 @@ export default async function FacultyProfilePage({ params }: Props) {
                     <ul className="list-disc space-y-3 pl-5 text-sm leading-relaxed text-gray-700">
                       {profile.researchAreas.map((area) => (
                         <li key={area.title}>
-                          <strong className="text-gray-900">{area.title}</strong> —{' '}
-                          {area.description}
+                          <strong className="text-gray-900">
+                            <InlineMarkdown content={area.title} />
+                          </strong>{' '}
+                          — <InlineMarkdown content={area.description} />
                         </li>
                       ))}
                     </ul>
@@ -255,11 +264,11 @@ export default async function FacultyProfilePage({ params }: Props) {
                           )}
                           <div className="p-4">
                             <h4 className="text-base font-bold">
-                              <ProfileItemTitle title={item.title} url={item.url} />
+                              <ProfileItemTitle title={item.title} url={item.url} markdown />
                             </h4>
                             {item.description && (
                               <p className="mt-2 text-sm leading-relaxed text-gray-700">
-                                {item.description}
+                                <InlineMarkdown content={item.description} />
                               </p>
                             )}
                           </div>
@@ -275,7 +284,9 @@ export default async function FacultyProfilePage({ params }: Props) {
                     </h3>
                     <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-gray-700">
                       {profile.selectedContributions.map((item) => (
-                        <li key={item}>{item}</li>
+                        <li key={item}>
+                          <InlineMarkdown content={item} />
+                        </li>
                       ))}
                     </ul>
                   </div>
@@ -313,7 +324,7 @@ export default async function FacultyProfilePage({ params }: Props) {
                               {book.links.map((link, index) => (
                                 <span key={link.label}>
                                   {index > 0 && ' · '}
-                                  <ProfileItemTitle title={link.label} url={link.url} />
+                                  <ProfileItemTitle title={link.label} url={link.url} markdown />
                                 </span>
                               ))}
                               )
@@ -353,7 +364,9 @@ export default async function FacultyProfilePage({ params }: Props) {
                     </h3>
                     <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-gray-700">
                       {profile.publications.map((pub, i) => (
-                        <li key={i}>{pub}</li>
+                        <li key={i}>
+                          <InlineMarkdown content={pub} />
+                        </li>
                       ))}
                     </ol>
                   </div>
@@ -368,13 +381,15 @@ export default async function FacultyProfilePage({ params }: Props) {
                 <h2 className="text-byu-navy mb-5 text-2xl font-bold">Teaching</h2>
                 {profile.teachingIntro && (
                   <p className="mb-5 text-sm leading-relaxed text-gray-700">
-                    {profile.teachingIntro}
+                    <InlineMarkdown content={profile.teachingIntro} />
                   </p>
                 )}
                 {profile.selectedCourses && profile.selectedCourses.length > 0 && (
                   <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-gray-700">
                     {profile.selectedCourses.map((course) => (
-                      <li key={course}>{course}</li>
+                      <li key={course}>
+                        <InlineMarkdown content={course} />
+                      </li>
                     ))}
                   </ul>
                 )}
@@ -389,7 +404,7 @@ export default async function FacultyProfilePage({ params }: Props) {
                 <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-gray-700">
                   {profile.service?.map((item) => (
                     <li key={item.title}>
-                      <ProfileItemTitle title={item.title} url={item.url} />
+                      <ProfileItemTitle title={item.title} url={item.url} markdown />
                     </li>
                   ))}
                 </ul>
@@ -403,7 +418,9 @@ export default async function FacultyProfilePage({ params }: Props) {
                 <h2 className="text-byu-navy mb-5 text-2xl font-bold">Honors</h2>
                 <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-gray-700">
                   {profile.honors?.map((honor) => (
-                    <li key={honor}>{honor}</li>
+                    <li key={honor}>
+                      <InlineMarkdown content={honor} />
+                    </li>
                   ))}
                 </ul>
               </section>

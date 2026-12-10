@@ -45,6 +45,7 @@ export default async function NewsArticlePage({ params }: Props) {
       imageAlt={story.imageAlt}
       videoUrl={story.videoUrl}
       sourceUrl={story.sourceUrl}
+      editFilePath={`data/news/stories/${story.slug}.md`}
       content={story.content}
     />
   );
