@@ -5,13 +5,12 @@
 // against actual page copy, not just nav labels.
 //
 // Also pre-extracts lightweight search entries for faculty/major/minor
-// profiles (data/people/FacultyProfiles.ts, data/undergraduate/majors/*,
+// profiles (data/people/faculty/*.md, data/undergraduate/majors/*,
 // data/undergraduate/minors/*) via the same regex-based text extraction
 // used for pages below. This runs at build time specifically so
 // data/search/index.ts never has to import those data modules itself —
-// FacultyProfiles.ts alone is ~1900 lines of full biography/publication
-// text, and importing it into the client search bundle would ship all of
-// that prose to every visitor just to support substring search.
+// Full biography/publication text is read here only to generate bounded
+// search records, so it is not shipped to the client just for search.
 //
 // Run via `npm run build` (see package.json) or `node scripts/build-search-index.mjs`.
 
@@ -19,6 +18,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { load } from 'js-yaml';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -200,31 +200,55 @@ function truncate(text, max) {
   return text.length > max ? text.slice(0, max).trim() + '…' : text;
 }
 
+function parseFrontmatter(source, filePath) {
+  const normalized = source.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+  if (!normalized.startsWith('---\n')) throw new Error(`Missing frontmatter in ${filePath}`);
+  const end = normalized.indexOf('\n---\n', 4);
+  if (end < 0) throw new Error(`Unclosed frontmatter in ${filePath}`);
+
+  const frontmatter = normalized.slice(4, end);
+  let data;
+  try {
+    const parsed = load(frontmatter);
+    if (parsed === undefined || parsed === null) {
+      data = {};
+    } else if (typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new Error('frontmatter must be a mapping');
+    } else {
+      data = parsed;
+    }
+  } catch (error) {
+    throw new Error(`Invalid frontmatter in ${filePath}: ${String(error)}`);
+  }
+
+  return { data, content: normalized.slice(end + '\n---\n'.length).trim() };
+}
+
 // Lightweight search entries for faculty profiles: label/href from the
 // slug + name, description from the title, and a truncated bag-of-words
 // body from biography + education + publications so queries can still
 // match on research area, degree, or citation keywords.
 function buildFacultyEntries() {
-  const file = path.join(rootDir, 'data', 'people', 'FacultyProfiles.ts');
-  const source = readFileSync(file, 'utf8');
+  const dir = path.join(rootDir, 'data', 'people', 'faculty');
   const entries = [];
 
-  for (const obj of splitTopLevelObjects(source)) {
-    const slug = field(obj, 'slug');
-    const name = field(obj, 'name');
+  for (const file of readdirSync(dir).filter((entry) => entry.endsWith('.md')).sort()) {
+    const source = readFileSync(path.join(dir, file), 'utf8');
+    const { data, content } = parseFrontmatter(source, file);
+    const { slug, name, title, education = [], publications = [] } = data;
     if (!slug || !name) continue;
 
     const bodyParts = [
-      field(obj, 'biography') ?? '',
-      ...arrayField(obj, 'education'),
-      ...arrayField(obj, 'publications'),
+      content,
+      ...education,
+      ...publications,
     ];
     const body = truncate(bodyParts.join(' ').replace(/\s+/g, ' ').trim(), MAX_BODY_LENGTH);
 
     entries.push({
       label: name,
       href: `/people/faculty/${slug}`,
-      description: field(obj, 'title') ?? 'Faculty',
+      description: title ?? 'Faculty',
       body,
     });
   }
