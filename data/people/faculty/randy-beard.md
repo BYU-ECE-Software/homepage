@@ -1,4 +1,5 @@
 ---
+#Roman Note: Anything in the header is YAML with markdown support for **bold** and *italics*, anything outside the header is just rendered markdown
 slug: 'randy-beard'
 name: 'Randy Beard'
 
