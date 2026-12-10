@@ -1,30 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { load } from 'js-yaml';
 
 export interface MarkdownEntry {
   data: Record<string, unknown>;
   content: string;
-}
-
-function parseYamlValue(value: string, filePath: string, lineNumber: number): unknown {
-  const trimmed = value.trim();
-  if (trimmed === '') return undefined;
-
-  if (trimmed.startsWith("'") && trimmed.endsWith("'")) {
-    return trimmed.slice(1, -1).replace(/''/g, "'");
-  }
-
-  try {
-    return JSON.parse(trimmed);
-  } catch {
-    if (trimmed === 'true') return true;
-    if (trimmed === 'false') return false;
-    if (trimmed === 'null') return null;
-    if (/^[\[{]/.test(trimmed)) {
-      throw new Error(`Invalid JSON-style YAML value on line ${lineNumber} in "${filePath}".`);
-    }
-    return trimmed;
-  }
 }
 
 export function parseMarkdownEntry(source: string, filePath: string): MarkdownEntry {
@@ -38,45 +18,21 @@ export function parseMarkdownEntry(source: string, filePath: string): MarkdownEn
     throw new Error(`Unclosed YAML frontmatter in "${filePath}".`);
   }
 
-  const data: Record<string, unknown> = {};
-  let currentArray: string | null = null;
   const frontmatter = normalized.slice(4, closingMarker);
-
-  for (const [index, line] of frontmatter.split('\n').entries()) {
-    if (!line.trim() || line.trimStart().startsWith('#')) continue;
-
-    const arrayItem = /^\s+-\s+(.*)$/.exec(line);
-    if (arrayItem) {
-      if (!currentArray) {
-        throw new Error(`Unexpected list item on line ${index + 2} in "${filePath}".`);
-      }
-      const value = parseYamlValue(arrayItem[1], filePath, index + 2);
-      if (typeof value !== 'string') {
-        throw new Error(`Expected a string list item on line ${index + 2} in "${filePath}".`);
-      }
-      (data[currentArray] as string[]).push(value);
-      continue;
-    }
-
-    const property = /^([A-Za-z][\w-]*):(?:\s+(.*))?$/.exec(line);
-    if (!property) {
-      throw new Error(`Invalid YAML frontmatter on line ${index + 2} in "${filePath}".`);
-    }
-
-    const [, key, rawValue = ''] = property;
-    if (Object.hasOwn(data, key)) {
-      throw new Error(`Duplicate frontmatter field "${key}" in "${filePath}".`);
-    }
-
-    const value = parseYamlValue(rawValue, filePath, index + 2);
-    if (value === undefined) {
-      data[key] = [];
-      currentArray = key;
-    } else {
-      data[key] = value;
-      currentArray = null;
-    }
+  let parsed: unknown;
+  try {
+    parsed = load(frontmatter);
+  } catch (error) {
+    throw new Error(`Invalid YAML frontmatter in "${filePath}": ${String(error)}`);
   }
+
+  if (
+    parsed !== undefined &&
+    (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed))
+  ) {
+    throw new Error(`YAML frontmatter in "${filePath}" must be a mapping.`);
+  }
+  const data = (parsed ?? {}) as Record<string, unknown>;
 
   return {
     data,

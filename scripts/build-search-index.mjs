@@ -18,6 +18,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { load } from 'js-yaml';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -205,44 +206,22 @@ function parseFrontmatter(source, filePath) {
   const end = normalized.indexOf('\n---\n', 4);
   if (end < 0) throw new Error(`Unclosed frontmatter in ${filePath}`);
 
-  const data = {};
-  let currentArray;
-  for (const line of normalized.slice(4, end).split('\n')) {
-    if (!line.trim() || line.trimStart().startsWith('#')) continue;
-    const item = /^\s+-\s+(.*)$/.exec(line);
-    if (item) {
-      if (!currentArray) throw new Error(`Unexpected list item in ${filePath}`);
-      data[currentArray].push(parseYamlValue(item[1], filePath));
-      continue;
-    }
-
-    const property = /^([A-Za-z][\w-]*):(?:\s+(.*))?$/.exec(line);
-    if (!property) throw new Error(`Invalid frontmatter in ${filePath}`);
-    const [, key, rawValue = ''] = property;
-    if (Object.hasOwn(data, key)) throw new Error(`Duplicate ${key} field in ${filePath}`);
-    if (!rawValue.trim()) {
-      data[key] = [];
-      currentArray = key;
+  const frontmatter = normalized.slice(4, end);
+  let data;
+  try {
+    const parsed = load(frontmatter);
+    if (parsed === undefined || parsed === null) {
+      data = {};
+    } else if (typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new Error('frontmatter must be a mapping');
     } else {
-      data[key] = parseYamlValue(rawValue, filePath);
-      currentArray = undefined;
+      data = parsed;
     }
+  } catch (error) {
+    throw new Error(`Invalid frontmatter in ${filePath}: ${String(error)}`);
   }
 
   return { data, content: normalized.slice(end + '\n---\n'.length).trim() };
-}
-
-function parseYamlValue(value, filePath) {
-  const trimmed = value.trim();
-  if (trimmed.startsWith("'") && trimmed.endsWith("'")) {
-    return trimmed.slice(1, -1).replace(/''/g, "'");
-  }
-  try {
-    return JSON.parse(trimmed);
-  } catch {
-    if (/^[\[{]/.test(trimmed)) throw new Error(`Invalid YAML value in ${filePath}`);
-    return trimmed;
-  }
 }
 
 // Lightweight search entries for faculty profiles: label/href from the
