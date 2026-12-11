@@ -10,7 +10,6 @@ email: 'beard@byu.edu'
 phone: '422-8392'
 office: '460B Engineering Building'
 officeHours: 'TTh, 4:00-5:00 p.m.'
-personalWebsite: 'https://ece.byu.edu/randy-beard'
 github: 'https://github.com/randybeard'
 cv: 'https://byu-my.sharepoint.com/:b:/g/personal/rwb5_byu_edu/IQBj4Z6YqhBESozoEHbAfZFrAeEmRU2biAZPes2cFRB8H9E?e=aOOFez'
 
