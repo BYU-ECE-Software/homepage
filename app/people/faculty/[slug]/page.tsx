@@ -164,16 +164,6 @@ export default async function FacultyProfilePage({ params }: Props) {
               {profile.phone && <span>{profile.phone}</span>}
               {profile.office && <span>{profile.office}</span>}
               {profile.officeHours && <span>Office hours: {profile.officeHours}</span>}
-              {profile.personalWebsite && (
-                <Link
-                  href={profile.personalWebsite}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-byu-royal hover:underline"
-                >
-                  Personal Website
-                </Link>
-              )}
               {profile.github && (
                 <Link
                   href={profile.github}
@@ -258,7 +248,7 @@ export default async function FacultyProfilePage({ params }: Props) {
                                 alt={item.imageAlt ?? item.title}
                                 fill
                                 sizes="(max-width: 640px) 100vw, 50vw"
-                                className="object-cover"
+                                className="object-contain"
                               />
                             </div>
                           )}

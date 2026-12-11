@@ -15,7 +15,6 @@ email: 'name@byu.edu'
 phone: '422-0000'
 office: 'Engineering Building'
 officeHours: 'Tue/Thu, 2:00–3:00 p.m.; email to schedule'
-personalWebsite: 'https://example.com'
 github: 'https://github.com/username'
 cv: 'https://example.com/cv.pdf'
 

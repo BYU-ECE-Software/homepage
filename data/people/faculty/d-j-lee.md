@@ -9,7 +9,6 @@ education:
   - "M.S. in Electrical Engineering, Texas Tech University"
   - "Ph.D. in Electrical Engineering, Texas Tech University"
   - "MBA, Shenandoah University"
-personalWebsite: "https://djlee.byu.edu"
 cv: "https://ece.byu.edu/00000181-6385-d0ac-abe9-efb7ecea0000/djlee-cv-2022-pdf"
 publications:
   - "A.W. Sumsion and D. J. Lee, \"AMeta-Learner Based on the Combination of Stacking Ensembles and aMixture of Experts for Balancing Action Unit Recognition,\" Electronics, 14(3), 2665-20 pages, June 2025 (SCIE)."

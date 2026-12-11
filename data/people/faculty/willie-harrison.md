@@ -8,7 +8,6 @@ office: "460I EB"
 education:
   - "MS in Electrical Engineering, Utah State University (2007)"
   - "PhD in Electrical and Computer Engineering, Georgia Institute of Technology (2012)"
-personalWebsite: "https://ece.byu.edu/Harrison"
 cv: "https://ece.byu.edu/00000181-5ee8-d778-a18f-dfea1de80001/willieharrison-cvnew-pdf"
 publications:
   - "M. Shoushtari and W. Harrison, \"Optimizing finite-blocklength nested linear secrecy codes: Using the worst code to find the best code,\" Entropy, vol. 25, no. 10: 1456, pp. 1–15, Oct. 2023."

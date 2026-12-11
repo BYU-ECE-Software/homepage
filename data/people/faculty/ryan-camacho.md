@@ -9,7 +9,6 @@ education:
   - "BS Physics, Brigham Young University (2003)"
   - "MA Physics, University of Rochester (2006)"
   - "PhD Physics, University of Rochester (2008)"
-personalWebsite: "https://camacholab.byu.edu/"
 cv: "https://ece.byu.edu/00000171-989c-d680-ab75-9dfc4e460000/rmc28-vita-pdf"
 publications:
   - "Ian M. Hammond, Alec M. Hammond, and Ryan M. Camacho, \"Deep learning-enhanced, open-source eigenmode expansion,\" Opt. Lett. 47, 1383-1386 (2022)"

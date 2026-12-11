@@ -9,7 +9,6 @@ education:
   - "BS Physics, Brigham Young University (1984)"
   - "MS Physics, UCLA (1986)"
   - "PhD Electrical Engineering, University of Southern California (1992)"
-personalWebsite: "https://ece.byu.edu/greg-nordin"
 cv: "https://ece.byu.edu/00000181-5ea7-d9e0-a789-7eb78aa60001/cvnordin-docx"
 publications:
   - "Joule E. Esene, Mawla Boaks, Anna V. Bickham, Gregory P. Nordin, and Adam T. Woolley, \"3D Printed Microfluidic Device for Automated, Pressure-driven, Valve-injected Microchip Electrophoresis of Preterm Birth Biomarkers,\" Microchimica Acta, 189:204 (2022)"

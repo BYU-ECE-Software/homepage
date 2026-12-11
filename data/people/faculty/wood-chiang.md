@@ -9,7 +9,6 @@ education:
   - "B.S. in Computer Engineering, University of Waterloo, Canada (2007)"
   - "M.S. in Electrical Engineering, University of California, Irvine (2009)"
   - "Ph.D. in Electrical Engineering, University of California, Los Angeles (2013)"
-personalWebsite: "http://microcl.groups.et.byu.net"
 publications:
   - "[34] Daniel Tebbs, Sharisse Poff, Nicholas Allen, Benjamin Boyack, Roger Black, Jacob Anderson, Shea Smith, Marcus Julian, Brian Jensen, Richard Vanfleet, Robert Davis, and Shiuh-hua Wood Chiang, \"Design and measurement of an active quasi-circulator system for MHz impedance plethysmography,\" IEEE Sensors, 2026."
   - "[33] Eric Christie, Jared Marchant, Shea Smith, Long Kong, Chia-Hung Chen, and Shiuh-Hua Wood Chiang, \"A review on sub-0.21-V ultra-low-supply-voltage analog-to-digital converters,\" IEEE Open Journal of Circuits and Systems (OJCAS), vol. 6, pp. 228-240, Aug. 2025."

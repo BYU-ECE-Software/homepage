@@ -15,7 +15,6 @@ export interface FacultyProfile {
   education?: string[];
   biography?: string;
   publications?: string[];
-  personalWebsite?: string;
   github?: string;
   cv?: string;
   researchAreas?: Array<{ title: string; description: string }>;
@@ -53,7 +52,6 @@ const stringFields = [
   'phone',
   'office',
   'officeHours',
-  'personalWebsite',
   'github',
   'cv',
   'googleScholar',
@@ -222,7 +220,6 @@ function validateProfile(entry: MarkdownEntry, filePath: string): FacultyProfile
     education: data.education as string[] | undefined,
     biography: data.biography === undefined ? content || undefined : (data.biography as string),
     publications: data.publications as string[] | undefined,
-    personalWebsite: data.personalWebsite as string | undefined,
     github: data.github as string | undefined,
     cv: data.cv as string | undefined,
     researchAreas,

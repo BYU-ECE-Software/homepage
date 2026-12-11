@@ -8,7 +8,6 @@ office: "450N EB"
 education:
   - "BS in Electrical Engineering, Massachusetts Institute of Technology"
   - "PhD, Cambridge University (United Kingdom)"
-personalWebsite: "http://elm.groups.et.byu.net/"
 cv: "https://ece.byu.edu/00000181-6e49-d9e0-a789-7e7f961a0001/20220615-mazzeo-cv-pdf"
 publications:
   - "B. Liu, K. Prugue, M. Nikpour, K. Ward, B. A. Mazzeo, and D. Wheeler. Heterogeneity in MacMullin Number of Li-ion Battery Electrodes Studied by Means of an Aperture Probe. Journal of The Electrochemical Society 169, 010517 (2022)."

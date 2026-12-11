@@ -8,7 +8,6 @@ office: "460J EB"
 education:
   - "B.S. in Applied Physics, Caltech"
   - "Ph.D. in Electrical and Computer Engineering, University of California, Santa Barbara"
-personalWebsite: "https://hawkins.byu.edu"
 cv: "https://ece.byu.edu/00000171-8376-db72-a579-c7f78da80000/arronhawkins-pdf"
 ---
 

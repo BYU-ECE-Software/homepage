@@ -108,6 +108,6 @@ publications: []
 Biography text goes here. Separate paragraphs with a blank line.
 ```
 
-News frontmatter uses `slug`, `title`, `description`, and `date` (`YYYY-MM-DD`). Optional fields include `category`, `author`, `image`, `imageAlt`, `videoUrl`, and `sourceUrl`. The Markdown body is the article content. Faculty frontmatter uses `slug` and `name` as required fields; optional fields include `title`, `email`, `phone`, `office`, `education`, `publications`, `personalWebsite`, and `cv`.
+News frontmatter uses `slug`, `title`, `description`, and `date` (`YYYY-MM-DD`). Optional fields include `category`, `author`, `image`, `imageAlt`, `videoUrl`, and `sourceUrl`. The Markdown body is the article content. Faculty frontmatter uses `slug` and `name` as required fields; optional fields include `title`, `email`, `phone`, `office`, `education`, `publications`, `github`, and `cv`.
 
 Keep the filename equal to the slug, and keep an existing slug unchanged to preserve its public URL. New files are picked up by the static build and the search-index generator. The content loader checks required fields, field types, dates, and duplicate slugs during the build.

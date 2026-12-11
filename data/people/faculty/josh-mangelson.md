@@ -9,7 +9,6 @@ education:
   - "BS in Electrical and Computer Engineering, Brigham Young University (2014)"
   - "MS in Robotics, University of Michigan (2016)"
   - "PhD in Robotics, University of Michigan (2019)"
-personalWebsite: "https://frostlab.byu.edu"
 cv: "https://robots.et.byu.edu/jmangelson/cv/jmangelson_cv.pdf"
 ---
 

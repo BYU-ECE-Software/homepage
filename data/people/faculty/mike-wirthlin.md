@@ -8,7 +8,6 @@ office: "450P EB"
 education:
   - "B.S., Brigham Young University (1992)"
   - "Ph.D., Brigham Young University (1997)"
-personalWebsite: "https://ece.byu.edu/mike-wirthlin"
 cv: "https://ece.byu.edu/00000181-6427-d778-a18f-ff67796e0001/resume22-pdf"
 publications:
   - "Bohman, Matthew, James, Benjamin, Wirthlin, Michael J, Quinn, Heather, & Goeders, Jeffrey Brant. (No date available). Microcontroller Compiler-Assisted Software Fault Tolerance. Journal Article, Academic Journal. IEEE Transactions on Nuclear Science, ."

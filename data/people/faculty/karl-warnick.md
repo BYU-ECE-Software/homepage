@@ -8,7 +8,6 @@ office: "450H EB"
 education:
   - "B.S. in Electrical Engineering and Mathematics, Brigham Young University (1994)"
   - "Ph.D. in Electrical Engineering, Brigham Young University (1997)"
-personalWebsite: "http://ras.groups.et.byu.net"
 cv: "https://ece.byu.edu/00000181-5ee4-d778-a18f-dfe64e240000/cv-kfw-doc"
 publications:
   - "K. T. Selvan and K. F. Warnick, \"Engineering program accreditation: where have we been and where should we go?\", TechRxiv preprint, https://doi.org/10.36227/techrxiv.19219857.v1, 2022."

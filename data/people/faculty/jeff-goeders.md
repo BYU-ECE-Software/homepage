@@ -9,7 +9,6 @@ education:
   - "BASc in Computer Engineering, University of Toronto (2010)"
   - "MASc in Computer Engineering, University of British Columbia (2012)"
   - "PhD in Computer Engineering, University of British Columbia (2016)"
-personalWebsite: "https://ece.byu.edu/jeff-goeders"
 cv: "https://ece.byu.edu/0000018f-53c0-d68d-a7df-dfcf03dd0001/goeders-cv"
 publications:
   - "Nathan Harris, Wesley Stirk, Dolores Black, Jeffrey Black, Mike Wirthlin, Jeffrey Goeders (2024). Dynamic Testing of a Commercial FRAM Device Under Gamma Ray Dose and Neutron Beam. IEEE Transactions on Nuclear Science."

@@ -7,7 +7,6 @@ phone: "422-2598"
 office: "450L EB"
 education:
   - "Ph.D. in Computer Science, Brigham Young University"
-personalWebsite: "https://ece.byu.edu/scott-lloyd"
 cv: "https://ece.byu.edu/0000017f-b6ce-dc95-adff-ffff767a0000/cv-lloyd-pdf"
 publications:
   - "Z. Wu, M. Gokhale, S. Lloyd and H. Patel, \"SCCL: An Open-Source SystemC to RTL Translator,\" Proceedings of FCCM, IEEE, 1-10, May 2023. doi:10.1109/FCCM57271.2023.00012"
